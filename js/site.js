@@ -58,7 +58,7 @@
     var zl = el('span', '', cfg.zero);
     zero.appendChild(zl);
     var R = cfg.rows.map(function (r) {
-      var row = el('div', 'dv-row' + (r.key ? ' key' : ''), '<div class="dv-name">' + r.n + '<small>' + r.z + '</small><span class="dv-nv"></span></div><div class="dv-track"></div>');
+      var row = el('div', 'dv-row' + (r.key ? ' key' : ''), '<div class="dv-name">' + r.n + ' <small>' + r.z + '</small><span class="dv-nv"></span></div><div class="dv-track"></div>');
       var tr = row.querySelector('.dv-track');
       cfg.ticks.forEach(function (t) { if (t !== 0) { var g = el('i', 'dv-grid'); g.style.left = pct(t) + '%'; tr.appendChild(g); } });
       var bar = el('div', 'dv-bar' + (r.key ? ' key' : ''));
@@ -215,7 +215,7 @@
     cfg.rows.forEach(function (r) {
       var role = r[2] || '';
       var row = el('div', 'bar-row' + (role === 'key' ? ' key' : ''),
-        '<div class="nm">' + r[0] + '</div><div class="tr"></div><div class="vl">' + r[3] + (r[4] ? '<small>' + r[4] + '</small>' : '') + '</div>');
+        '<div class="nm">' + r[0] + '</div><div class="tr"></div><div class="vl">' + r[3] + (r[4] ? ' <small>' + r[4] + '</small>' : '') + '</div>');
       var tr = row.children[1];
       cfg.ticks.forEach(function (t) { if (t > 0) { var g = el('i', 'gl'); g.style.left = pct(t) + '%'; tr.appendChild(g); } });
       var b = el('i', 'b' + (role ? ' ' + role : ''));
@@ -235,7 +235,7 @@
       function pct(v) { return (v - r.min) / (r.max - r.min) * 100; }
       var sep = r.u === '%' ? '' : ' ';
       var row = el('div', 'bar-row',
-        '<div class="nm">' + r.n + '<small>target ' + thousands(r.lo) + '–' + thousands(r.hi) + sep + r.u + '</small></div><div class="tr"></div><div class="vl">' + thousands(r.v) + sep + r.u + '</div>');
+        '<div class="nm">' + r.n + ' <small>target ' + thousands(r.lo) + '–' + thousands(r.hi) + sep + r.u + '</small></div><div class="tr"></div><div class="vl">' + thousands(r.v) + sep + r.u + '</div>');
       var tr = row.children[1];
       var band = el('i', 'tg-band'); band.style.left = pct(r.lo) + '%'; band.style.width = (pct(r.hi) - pct(r.lo)) + '%';
       var dot = el('i', 'tg-dot'); dot.style.left = pct(r.v) + '%';
